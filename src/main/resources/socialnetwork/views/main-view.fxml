@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="socialnetwork.controller.MainController"
+      spacing="20">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- STANGA: utilizatorii, paginati -->
+    <VBox spacing="10">
+        <Label text="Utilizatori"/>
+        <TableView fx:id="usersTable" prefWidth="360">
+            <columns>
+                <TableColumn fx:id="idCol" text="Id" prefWidth="50"/>
+                <TableColumn fx:id="firstNameCol" text="Prenume" prefWidth="150"/>
+                <TableColumn fx:id="lastNameCol" text="Nume" prefWidth="150"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button text="&lt;" onAction="#onPrevUsers"/>
+            <Label fx:id="usersPageLabel"/>
+            <Button text="&gt;" onAction="#onNextUsers"/>
+        </HBox>
+        <HBox spacing="10">
+            <Button text="Adauga" onAction="#onAdd"/>
+            <Button text="Modifica" onAction="#onEdit"/>
+            <Button text="Sterge" onAction="#onDelete"/>
+        </HBox>
+    </VBox>
+
+    <!-- DREAPTA: utilizatorul curent -->
+    <VBox spacing="10">
+        <Label fx:id="currentUserLabel" text="Selecteaza un utilizator din tabel"/>
+
+        <Label text="Prieteni"/>
+        <ListView fx:id="friendsList" prefHeight="120" prefWidth="380"/>
+        <HBox spacing="10">
+            <Button text="&lt;" onAction="#onPrevFriends"/>
+            <Label fx:id="friendsPageLabel"/>
+            <Button text="&gt;" onAction="#onNextFriends"/>
+        </HBox>
+
+        <Label text="Cereri primite"/>
+        <TableView fx:id="requestsTable" prefHeight="150">
+            <columns>
+                <TableColumn fx:id="fromCol" text="De la (id)" prefWidth="80"/>
+                <TableColumn fx:id="statusCol" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="dateCol" text="Data" prefWidth="180"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button text="Accepta" onAction="#onAccept"/>
+            <Button text="Respinge" onAction="#onReject"/>
+        </HBox>
+
+        <Label text="Trimite cerere catre"/>
+        <HBox spacing="10">
+            <ComboBox fx:id="receiverCombo" prefWidth="260"/>
+            <Button text="Trimite" onAction="#onSendRequest"/>
+        </HBox>
+    </VBox>
+
+</HBox>
